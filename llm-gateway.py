@@ -254,8 +254,16 @@ class H(BaseHTTPRequestHandler):
             refresh()
             self._s(200, json.dumps({"object": "list", "data": [{"id": m, "object": "model"} for m in (_cache["groq_text"] + _cache["or_text"])]}).encode())
         else:
-            healthy = _health["last_success"] is not None and time.time() - _health["last_success"] < 3600 and _health["last_error"] is None
-            self._s(200 if healthy else 503, json.dumps({"status": "ok" if healthy else "degraded", **_health}).encode())
+            health = dict(_health)
+            if health["last_error"] is not None:
+                code, status = 503, "degraded"
+            elif health["last_success"] is None:
+                code, status = 200, "unknown"
+            elif time.time() - health["last_success"] >= 3600:
+                code, status = 200, "idle"
+            else:
+                code, status = 200, "ok"
+            self._s(code, json.dumps({"status": status, **health}).encode())
     def do_POST(self):
         deadline = time.monotonic() + REQUEST_BUDGET
         self.connection.settimeout(10)
