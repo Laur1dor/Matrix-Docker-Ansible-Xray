@@ -15,6 +15,7 @@ reverse-proxy** (Traefik / nginx / Nginx Proxy Manager) — на той же и�
 > Восстановление соединения на iPhone: [проверки Element X](docs/CLIENT-RECONNECT.ru.md).
 > Звонки и место на диске: [проверка нагрузки SFU](docs/CALL-LOAD-TEST.ru.md).
 > AI-помощник: [проверка текста, изображений и E2EE](docs/AI-GATEWAY-CHECK.ru.md).
+> Дальнейшие улучшения: [план семейного UX](docs/ROADMAP.ru.md).
 > ⚠️ **Секреты в git не коммитим** — см. [Безопасность](#-безопасность). В репозитории только шаблоны с плейсхолдерами.
 
 ---
